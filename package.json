@@ -1,0 +1,22 @@
+{
+  "name":"ballast-gate",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "description":"Ballast Gate · A twin-ball gravity puzzle in PlayCanvas",
+  "engines":{"node":">=24"},
+  "scripts":{
+    "dev":"node tools/serve.mjs",
+    "build":"node tools/build.mjs",
+    "test":"node tools/check.mjs",
+    "rules":"node --test tests/*.test.mjs",
+    "browser":"node grader/browser.mjs",
+    "grade":"node grader/browser.mjs --candidate",
+    "starter":"node tools/starter.mjs",
+    "verify-grader":"node tools/verify-grader.mjs",
+    "viewports":"node tools/viewports.mjs",
+    "offline":"node tools/offline.mjs"
+  },
+  "dependencies":{"matter-js":"0.20.0","playcanvas":"2.25.0"},
+  "devDependencies":{"esbuild":"0.28.2","playwright":"1.66.1"}
+}

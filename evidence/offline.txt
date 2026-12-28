@@ -1,0 +1,8 @@
+
+$ npm run offline
+
+> ballast-gate@1.0.0 offline
+> node tools/offline.mjs
+
+built starter + reference (local assets only)
+PASS offline | artifacts/Ballast-Gate.html | normal clock | docked at 647 | no HTTP requests

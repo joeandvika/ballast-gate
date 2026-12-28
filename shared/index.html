@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-version="%%VERSION%%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e5">
+  <link rel="icon" href="data:,">
+  <title>Ballast Gate · Gravity Lab</title>
+  <link rel="stylesheet" href="./panel.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+ <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.2c-1.1.8-1.7.9-1.7 2.6M12 17h.02"/></symbol>
+   <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></symbol>
+   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="5"/></symbol>
+   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.2 10a9 9 0 1 1 1.4 7"/></symbol>
+   <symbol id="i-less" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+   <symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+   <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 10l5 5m0-5-5 5"/></symbol>
+   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 1M10 2h4"/></symbol>
+  </defs>
+ </svg>
+ <main>
+  <header>
+   <div class="brand">
+    <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+     <path d="M8 2h48a6 6 0 016 6v48a6 6 0 01-6 6H8a6 6 0 01-6-6V8a6 6 0 016-6" fill="#133f43"/>
+     <path d="M11 44l40-17v7L11 51zM21 54l30-13v7l-14 6z" fill="#f4f0e5"/>
+     <circle cx="24" cy="23" r="11" fill="#ff9d47"/><circle cx="20.5" cy="19" r="2.5" fill="#ffdfa4"/>
+    </svg>
+    <div><h1>Ballast Gate</h1><span>GRAVITY LAB</span></div>
+   </div>
+   <div class="serial"><b>B2<span> / </span>07596</b><span>Physics puzzle · Hard</span></div>
+   <div class="headTools">
+    <span class="starter-tag">Starter</span>
+    <button id="trace" class="flat" aria-label="Show last path" title="Last path (T)" aria-pressed="false" hidden>
+     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h10" stroke-dasharray="2.4 3"/><circle cx="5" cy="6" r="2.1"/><circle cx="19" cy="18" r="2.1"/></svg>
+     <span>Last path</span>
+    </button>
+    <button id="sound" class="flat square" aria-label="Enable sound" aria-pressed="false" title="Sound"><svg class="ic"><use href="#i-off"/></svg></button>
+    <button id="help" class="flat" aria-label="How to play"><svg class="ic"><use href="#i-help"/></svg><span>How to play</span></button>
+   </div>
+  </header>
+  <section class="console">
+   <div class="left">
+    <div id="rim">
+     <div id="board" role="group" aria-label="Gravity chamber. Ballast starts at top left, pearl at top right. Plate at center left, dock at bottom left.">
+      <canvas id="world" width="1000" height="650" aria-label="3D gate and rail mechanism"></canvas>
+      <svg id="overlay" viewBox="0 0 1000 650" aria-hidden="true">
+       <g id="prior" style="display:none" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="3 9">
+        <path stroke="#ffb065"/><path stroke="#53fada"/>
+       </g>
+      </svg>
+      <div id="targets"></div>
+      <div id="pauseflag" hidden>PAUSED</div>
+      <div id="fatal" role="alert">Setting up the lab…</div>
+     </div>
+    </div>
+    <div class="readout">
+     <span class="lamp"></span>
+     <b id="phase">Setup</b>
+     <div id="hint" role="status">Drag a rail or tap a socket to move it.</div>
+     <span id="elapsed">0.00 s</span>
+    </div>
+   </div>
+   <aside>
+    <section class="goal">
+     <div class="eyebrow"><span class="ticks"></span>Objective</div>
+     <h2>Dock the pearl.</h2>
+     <p><span class="dot hot"></span><span>Hold the ballast on the plate for <b>0.30 s</b>.</span></p>
+     <p><span class="dot cold"></span><span>Get the pearl through the gate in <b>1.25 s</b>. Keep it in the dock for <b>0.50 s</b>.</span></p>
+    </section>
+    <section id="layout">
+     <div class="line"><h3>Rail</h3><span id="slotText"></span></div>
+     <div id="tabs" class="group" role="group" aria-label="Select a rail"></div>
+     <div class="adjust"><button id="minus" class="square" aria-label="Tilt counterclockwise by 6 degrees"><svg class="ic"><use href="#i-less"/></svg></button>
+      <div class="angle"><output id="degree">−12°</output><span>Tilt</span></div>
+      <button id="plus" class="square" aria-label="Tilt clockwise by 6 degrees"><svg class="ic"><use href="#i-more"/></svg></button>
+     </div>
+     <div class="line gap"><label for="delay">Pearl delay</label><output id="lag">0.6 s</output></div>
+     <input type="range" id="delay" min="0" max="240" step="12" value="72">
+     <div class="time-ends"><span>Together</span><span>2.0 s</span></div>
+    </section>
+    <div id="telemetry" hidden>
+      <div class="line"><h3 id="diagTitle">Live readings</h3><b id="diagStamp">Live</b></div>
+      <div id="measures"></div>
+      <div id="logline"></div>
+      <div id="reason"></div>
+      <div class="steps" id="steps" hidden><button id="step">+1 tick</button><button id="advance">+0.1 s</button></div>
+      <div class="steps" id="resultTools" hidden>
+       <button id="review"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Review</button>
+       <button id="replay"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Replay</button>
+      </div>
+      <div id="reviewBar" hidden>
+       <input id="scrub" type="range" min="0" step="1" aria-label="Inspect tick">
+       <div class="steps">
+        <button id="prevEvent" aria-label="Previous event">← Prev</button>
+        <button id="nextEvent" aria-label="Next event">Next →</button>
+        <button id="done">Done</button>
+       </div>
+      </div>
+    </div>
+    <div class="actions">
+     <button id="launch" disabled><svg class="ic"><use href="#i-play"/></svg><span>Launch</span><kbd>Space</kbd></button>
+     <button id="reset" class="square" title="Reset, keep layout (R)" aria-label="Reset, keep layout"><svg class="ic"><use href="#i-reset"/></svg></button>
+    </div>
+   </aside>
+  </section>
+  <footer><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd> Choose</span><span><kbd>1</kbd> – <kbd>6</kbd> Move</span><span><kbd>Q</kbd><kbd>E</kbd> Tilt</span><span><kbd>←</kbd><kbd>→</kbd> Delay</span><span><kbd>R</kbd> Reset</span><button id="clear">Restore original layout</button></footer>
+ </main>
+ <dialog id="manual" aria-labelledby="manualTitle">
+  <div class="line"><h2 id="manualTitle">How to play</h2><button class="flat square" id="dismiss" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <p><b>1. Build two paths</b><br>Drag any of the three rails to a socket. Drop onto another rail to swap them. You can also choose A, B or C on the panel and tap a socket. Positive tilt lowers the right end.</p>
+  <p><b>2. Load the plate</b><br>Land the orange ballast fully on the brass plate. Hold it steady for 36 ticks in a row. Losing contact resets the dial. The gate opens once, for up to 150 ticks. It closes early if the plate loses pressure.</p>
+  <p><b>3. Time the pearl</b><br>Delay the pearl in 0.1 s increments. It must cross the open gate from right to left and stay entirely below the dashed line in the dock for 60 ticks. You have 8 seconds at 120 ticks per second.</p>
+  <p><b>Controls</b><br>Space launches, pauses or resumes. While paused, advance by 1 or 12 ticks. R resets both balls and keeps the layout. Choose A/B/C, move with 1–6, tilt with Q/E and change the delay with ←/→. The game pauses when you leave the tab.</p>
+  <p><b>Compare attempts</b><br>Choose Review after a run. Jump to an event with Prev or Next, or drag the slider to any tick. Done returns to the result. Replay runs the same setup again. Choose Adjust to edit. Toggle Last path or press T to see where both balls actually went. The dotted lines show that attempt only. Restore original layout clears them.</p>
+  <button id="back">Back to the lab</button>
+ </dialog>
+</body>
+</html>

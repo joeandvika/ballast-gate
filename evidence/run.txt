@@ -1,0 +1,138 @@
+
+$ sw_vers -productVersion
+27.3.1
+
+$ uname -msr
+Darwin 27.3.0 arm64
+
+$ node --version
+v24.13.1
+
+$ npm --version
+11.8.0
+
+$ npm ci
+
+added 7 packages in 1s
+
+$ npx playwright install chromium
+
+$ npm test
+
+> ballast-gate@1.0.0 test
+> node tools/check.mjs
+
+✔ R1 | six unique sockets, legal increments, immutable swap (1.138791ms)
+✔ R1 | every legal rail clears fixed parts, ball starts and every other legal rail (13.177416ms)
+✔ R2 | exact stability and pressure thresholds, loss of support and single-use switch (0.218833ms)
+✔ R2 | gate is open on exactly 150 subsequent collision steps (0.073292ms)
+✔ R3 | center-only or partial entry, a one-tick exit, 59 vs 60 ticks (0.097083ms)
+✔ R1–R5 | ready-miss → heavy (7.520958ms)
+✔ R1–R5 | early → early (5.871ms)
+✔ R1–R5 | split30 → docked (6.270125ms)
+✔ R1–R5 | split60 → docked (5.111583ms)
+✔ R1–R5 | alternate30 → docked (3.909708ms)
+✔ R1–R5 | alternate60 → docked (3.647125ms)
+✔ R1–R5 | late → late (3.851458ms)
+✔ R1–R5 | pinched → pinched (4.468667ms)
+✔ R1–R5 | flat → timeout (6.923416ms)
+✔ R2 | same geometry, one release notch: 35-step break, impact vs crossing (5.151875ms)
+✔ R2 | the last available crossing counts, the next delay gets pinched (5.848542ms)
+✔ R4 | no stale contacts, displacement or count after an independent replay (10.826208ms)
+✔ R5 | observation audit rejects premature gate, fake dock, teleport and forged event (17.212084ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.908834
+built starter + reference (local assets only)
+Node v24.13.1 | Chromium 161.0.8219.4 | PlayCanvas 2.25.0 | WebGL2
+PASS starter | WebGL2 | select, move, tilt, restore | physics stub
+PASS controls | cancel, swap, limits, sound, help, pause, reset
+PASS ready-miss | mouse | heavy | t=207 | draws=62 | events=8
+PASS early | mouse | early | t=458 | draws=115 | events=73
+PASS split30 | mouse | docked | t=647 | draws=162 | events=108
+PASS split60 | keyboard | docked | t=647 | draws=324 | events=108
+PASS alternate30 | touch | docked | t=595 | draws=149 | events=108
+PASS alternate60 | mouse | docked | t=595 | draws=298 | events=108
+PASS late | keyboard | late | t=650 | draws=104 | events=75
+PASS pinched | mouse | pinched | t=619 | draws=155 | events=79
+PASS flat | keyboard | timeout | t=960 | draws=240 | events=7
+PASS reference | 9 cases | 2 cadence pairs | 9 pixel checks
+
+$ npm run viewports
+
+> ballast-gate@1.0.0 viewports
+> node tools/viewports.mjs
+
+built starter + reference (local assets only)
+PASS 320x568 | board shift 0.0 px | Launch and Resume in view
+PASS 375x667 | board shift 0.0 px | Launch and Resume in view
+PASS 390x844 | board shift 0.0 px | Launch and Resume in view
+PASS 430x932 | board shift 0.0 px | Launch and Resume in view
+PASS 568x320 | board shift 0.0 px | Launch and Resume in view
+PASS 667x375 | board shift 0.0 px | Launch and Resume in view
+PASS 844x390 | board shift 0.0 px | Launch and Resume in view
+PASS 768x1024 | board shift 0.0 px | Launch and Resume in view
+PASS 900x800 | board shift 0.0 px | Launch and Resume in view
+PASS 941x741 | board shift 0.0 px | Launch and Resume in view
+PASS 1024x768 | board shift 0.0 px | Launch and Resume in view
+PASS 1280x720 | board shift 0.0 px | Launch and Resume in view
+PASS 1366x768 | board shift 0.0 px | Launch and Resume in view
+PASS 1600x900 | board shift 0.0 px | Launch and Resume in view
+PASS 1920x1080 | board shift 0.0 px | Launch and Resume in view
+PASS 15 viewports | ordinary URL | reduced motion | observer absent
+
+$ npm run verify-grader
+
+> ballast-gate@1.0.0 verify-grader
+> node tools/verify-grader.mjs
+
+built starter (local assets only)
+Node v24.13.1 | Chromium 161.0.8219.4 | PlayCanvas 2.25.0 | WebGL2
+PASS split30 | mouse | docked | t=647 | draws=162 | events=108
+PASS candidate | 1 cases | 0 cadence pairs | 1 pixel checks
+PASS isolated candidate | solver connected under starter | exit 0
+Negative control follows. The nested grader must reject this build.
+built starter (local assets only)
+Node v24.13.1 | Chromium 161.0.8219.4 | PlayCanvas 2.25.0 | WebGL2
+FAIL split30 | R2 @ tick 430 — plate or gate count, wanted 35,0,false saw 35,150,false
+PASS negative control | 35-tick switch rejected | first mismatch 430 | exit 1
+
+$ npm run browser -- --plan=6,-30,1,12,3,-18,36
+
+> ballast-gate@1.0.0 browser
+> node grader/browser.mjs --plan=6,-30,1,12,3,-18,36
+
+built starter + reference (local assets only)
+Node v24.13.1 | Chromium 161.0.8219.4 | PlayCanvas 2.25.0 | WebGL2
+PASS custom30 | mouse | docked | t=627 | draws=157 | events=72
+PASS custom60 | keyboard | docked | t=627 | draws=314 | events=72
+PASS reference | 2 cases | 1 cadence pairs | 2 pixel checks
+
+$ npm run starter
+
+> ballast-gate@1.0.0 starter
+> node tools/starter.mjs
+
+Student copy ready in artifacts/student — 23 files. No reference, grader or evidence.
+
+$ cd artifacts/student
+
+$ npm ci
+
+added 7 packages in 1s
+
+$ npm test
+
+> ballast-gate@1.0.0 test
+> node tools/smoke.mjs
+
+built starter (local assets only)
+PASS starter | WebGL2 | select, move, tilt, restore | physics stub
+PASS student host | reference unavailable
+
+All parent commands exited 0. The negative control intentionally checks a child exit of 1.

@@ -1,0 +1,18 @@
+built starter (local assets only)
+$ npm run grade -- --url=http://127.0.0.1:4177/starter/
+
+> ballast-gate@1.0.0 grade
+> node grader/browser.mjs --candidate --url=http://127.0.0.1:4177/starter/
+
+Node v24.13.1 | Chromium 161.0.8219.4 | PlayCanvas 2.25.0 | WebGL2
+PASS controls | cancel, swap, limits, sound, help, pause, reset
+PASS ready-miss | mouse | heavy | t=207 | draws=62 | events=8
+PASS early | mouse | early | t=458 | draws=115 | events=73
+PASS split30 | mouse | docked | t=647 | draws=162 | events=108
+PASS split60 | keyboard | docked | t=647 | draws=324 | events=108
+PASS alternate30 | touch | docked | t=595 | draws=149 | events=108
+PASS alternate60 | mouse | docked | t=595 | draws=298 | events=108
+PASS late | keyboard | late | t=650 | draws=104 | events=75
+PASS pinched | mouse | pinched | t=619 | draws=155 | events=79
+PASS flat | keyboard | timeout | t=960 | draws=240 | events=7
+PASS candidate | 9 cases | 2 cadence pairs | 9 pixel checks
