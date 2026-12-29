@@ -1,0 +1,34 @@
+{
+  "name": "skyraft-outpost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A three-storm Phaser survival and building challenge with an independent evaluator.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "starter": "node tools/serve.mjs --starter",
+    "build": "node tools/build.mjs",
+    "portable": "node tools/portable.mjs",
+    "preview": "node tools/serve.mjs --dist",
+    "handout": "node tools/handout.mjs",
+    "test": "node grader/check.mjs",
+    "test:engine": "node --test checks/*.test.mjs",
+    "test:browser": "node checks/browser.mjs",
+    "test:handout": "node checks/handout.mjs",
+    "test:replacement": "node checks/replacement.mjs",
+    "audit:sources": "node tools/sources.mjs",
+    "verify": "npm run audit:sources && npm run portable && npm test && npm run test:engine && npm run test:replacement && npm run test:handout && npm run test:browser -- --capture"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "esbuild": "0.28.2"
+  }
+}

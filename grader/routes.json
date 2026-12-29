@@ -1,0 +1,40 @@
+{
+  "seed": 6158,
+  "rain": [
+    [0,{"type":"build","part":"tank","x":1,"y":0}],
+    [0,{"type":"build","part":"lift","x":-1,"y":0}],
+    [0,{"type":"build","part":"tank","x":1,"y":0}],
+    [0,{"type":"build","part":"lift","x":1,"y":1}],
+    [10,{"type":"cast","id":1}],
+    [50,{"type":"cast","id":3}],
+    [130,{"type":"cast","id":7}],
+    [170,{"type":"build","part":"lift","x":0,"y":-1}],
+    [177,{"type":"build","part":"bench","x":0,"y":0}],
+    [600,null],
+    [620,{"type":"repair"}],
+    [634,{"type":"repair"}],
+    [680,{"type":"cast","id":11}],
+    [1200,null],
+    [1220,{"type":"repair"}],
+    [1240,{"type":"repair"}],
+    [1800,null],
+    [1820,{"type":"repair"}],
+    [1840,{"type":"repair"}],
+    [1960,null]
+  ],
+  "barrels": [
+    [0,{"type":"cast","id":2}],
+    [40,{"type":"cast","id":3}],
+    [420,{"type":"cast","id":12}],
+    [600,null],
+    [618,{"type":"repair"}],
+    [760,{"type":"cast","id":10}],
+    [1050,{"type":"cast","id":20}],
+    [1200,null],
+    [1220,{"type":"repair"}],
+    [1530,{"type":"cast","id":18}],
+    [1800,null],
+    [1820,{"type":"repair"}],
+    [1960,null]
+  ]
+}

@@ -1,0 +1,676 @@
+{
+  "rain": [
+    {
+      "tick": 7,
+      "input": "3 click 1,0",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 18
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    },
+    {
+      "tick": 10,
+      "input": "2 click -1,0",
+      "stock": {
+        "wood": 6,
+        "fiber": 4,
+        "water": 18
+      },
+      "load": [
+        8,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    },
+    {
+      "tick": 11,
+      "input": "3 click 1,0",
+      "stock": {
+        "wood": 2,
+        "fiber": 4,
+        "water": 18
+      },
+      "load": [
+        12,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    },
+    {
+      "tick": 11,
+      "input": "2 click 1,1",
+      "stock": {
+        "wood": 2,
+        "fiber": 4,
+        "water": 18
+      },
+      "load": [
+        12,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    },
+    {
+      "tick": 25,
+      "input": "drag wood #1",
+      "stock": {
+        "wood": 5,
+        "fiber": 4,
+        "water": 18
+      },
+      "load": [
+        12,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 1,
+      "repairs": 0
+    },
+    {
+      "tick": 42,
+      "input": "click fiber #3",
+      "stock": {
+        "wood": 5,
+        "fiber": 6,
+        "water": 17
+      },
+      "load": [
+        12,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 2,
+      "repairs": 0
+    },
+    {
+      "tick": 58,
+      "input": "click fiber #7",
+      "stock": {
+        "wood": 5,
+        "fiber": 8,
+        "water": 17
+      },
+      "load": [
+        12,
+        12
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 0
+    },
+    {
+      "tick": 58,
+      "input": "2 click 0,-1",
+      "stock": {
+        "wood": 2,
+        "fiber": 7,
+        "water": 17
+      },
+      "load": [
+        13,
+        14
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 0
+    },
+    {
+      "tick": 58,
+      "input": "4 click 0,0",
+      "stock": {
+        "wood": 0,
+        "fiber": 6,
+        "water": 17
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 0
+    },
+    {
+      "tick": 612,
+      "input": "gust 1",
+      "stock": {
+        "wood": 0,
+        "fiber": 6,
+        "water": 17
+      },
+      "load": [
+        14,
+        8
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 0
+    },
+    {
+      "tick": 613,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 5,
+        "water": 17
+      },
+      "load": [
+        14,
+        12
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 1
+    },
+    {
+      "tick": 613,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 4,
+        "water": 17
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 2
+    },
+    {
+      "tick": 699,
+      "input": "click fiber #11",
+      "stock": {
+        "wood": 0,
+        "fiber": 6,
+        "water": 15
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 2
+    },
+    {
+      "tick": 1212,
+      "input": "gust 2",
+      "stock": {
+        "wood": 0,
+        "fiber": 6,
+        "water": 16
+      },
+      "load": [
+        14,
+        10
+      ],
+      "storms": 2,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 2
+    },
+    {
+      "tick": 1212,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 5,
+        "water": 16
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 2,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 3
+    },
+    {
+      "tick": 1212,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 4,
+        "water": 16
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 2,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 4
+    },
+    {
+      "tick": 1812,
+      "input": "gust 3",
+      "stock": {
+        "wood": 0,
+        "fiber": 4,
+        "water": 15
+      },
+      "load": [
+        14,
+        8
+      ],
+      "storms": 3,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 4
+    },
+    {
+      "tick": 1812,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 3,
+        "water": 15
+      },
+      "load": [
+        14,
+        12
+      ],
+      "storms": 3,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 5
+    },
+    {
+      "tick": 1812,
+      "input": "E",
+      "stock": {
+        "wood": 0,
+        "fiber": 2,
+        "water": 15
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 3,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 6
+    },
+    {
+      "tick": 1960,
+      "input": "port",
+      "stock": {
+        "wood": 0,
+        "fiber": 2,
+        "water": 11
+      },
+      "load": [
+        14,
+        14
+      ],
+      "storms": 3,
+      "phase": "won",
+      "reason": "home",
+      "catches": 4,
+      "repairs": 6
+    },
+    {
+      "tick": 1,
+      "input": "retry",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 18
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    }
+  ],
+  "fall": [
+    {
+      "tick": 18,
+      "input": "click water #2",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 28
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 1,
+      "repairs": 0
+    },
+    {
+      "tick": 760,
+      "input": "loss",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 9
+      },
+      "load": [
+        7,
+        6
+      ],
+      "storms": 1,
+      "phase": "lost",
+      "reason": "fall",
+      "catches": 1,
+      "repairs": 0
+    },
+    {
+      "tick": 1,
+      "input": "retry",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 18
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    }
+  ],
+  "barrels": [
+    {
+      "tick": 17,
+      "input": "touch water #2",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 28
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 1,
+      "repairs": 0
+    },
+    {
+      "tick": 35,
+      "input": "touch fiber #3",
+      "stock": {
+        "wood": 9,
+        "fiber": 7,
+        "water": 28
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 2,
+      "repairs": 0
+    },
+    {
+      "tick": 437,
+      "input": "touch water #12",
+      "stock": {
+        "wood": 9,
+        "fiber": 7,
+        "water": 28
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 0
+    },
+    {
+      "tick": 619,
+      "input": "tap Patch",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 23
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 3,
+      "repairs": 1
+    },
+    {
+      "tick": 769,
+      "input": "touch water #10",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 29
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 4,
+      "repairs": 1
+    },
+    {
+      "tick": 1068,
+      "input": "touch water #20",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 32
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 1,
+      "phase": "active",
+      "reason": null,
+      "catches": 5,
+      "repairs": 1
+    },
+    {
+      "tick": 1219,
+      "input": "tap Patch",
+      "stock": {
+        "wood": 9,
+        "fiber": 3,
+        "water": 28
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 2,
+      "phase": "active",
+      "reason": null,
+      "catches": 5,
+      "repairs": 2
+    },
+    {
+      "tick": 1540,
+      "input": "touch water #18",
+      "stock": {
+        "wood": 9,
+        "fiber": 3,
+        "water": 30
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 2,
+      "phase": "active",
+      "reason": null,
+      "catches": 6,
+      "repairs": 2
+    },
+    {
+      "tick": 1819,
+      "input": "tap Patch",
+      "stock": {
+        "wood": 9,
+        "fiber": 1,
+        "water": 23
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 3,
+      "phase": "active",
+      "reason": null,
+      "catches": 6,
+      "repairs": 3
+    },
+    {
+      "tick": 1960,
+      "input": "port",
+      "stock": {
+        "wood": 9,
+        "fiber": 1,
+        "water": 19
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 3,
+      "phase": "won",
+      "reason": "home",
+      "catches": 6,
+      "repairs": 3
+    },
+    {
+      "tick": 1,
+      "input": "retry",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 18
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    }
+  ],
+  "dry": [
+    {
+      "tick": 720,
+      "input": "loss",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 0
+      },
+      "load": [
+        7,
+        6
+      ],
+      "storms": 1,
+      "phase": "lost",
+      "reason": "dry",
+      "catches": 0,
+      "repairs": 0
+    },
+    {
+      "tick": 1,
+      "input": "retry",
+      "stock": {
+        "wood": 9,
+        "fiber": 5,
+        "water": 18
+      },
+      "load": [
+        7,
+        10
+      ],
+      "storms": 0,
+      "phase": "active",
+      "reason": null,
+      "catches": 0,
+      "repairs": 0
+    }
+  ]
+}

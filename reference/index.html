@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#277bab">
+<title>Skyraft Outpost • 云筏补给站</title>
+<link rel="stylesheet" href="./game.css">
+<script defer src="../vendor/phaser.min.js"></script><script defer src="./game.js"></script>
+</head>
+<body>
+<main id="app">
+  <div id="world"></div>
+  <section id="title">
+    <h1><span class="sr">Skyraft Outpost</span></h1>
+    <div id="intro"><p id="tag"></p></div>
+    <div class="menu">
+      <button id="start" class="key primary" type="button"></button>
+      <button id="guide" class="key" type="button"></button>
+    </div>
+  </section>
+  <nav id="options">
+    <button id="language" type="button" class="key mini"></button>
+    <button id="audio" type="button" class="key mini square"></button>
+    <button id="pause" type="button" class="key mini square" hidden></button>
+  </nav>
+  <section id="play" hidden>
+    <div id="bars"></div>
+    <section id="voyage"></section>
+    <div id="hint" role="status"></div>
+    <div id="alerts"></div>
+    <div id="tools"></div>
+  </section>
+  <dialog id="popup"></dialog>
+  <div id="live" class="sr" role="status"></div>
+</main>
+<noscript>Enable JavaScript to play Skyraft Outpost.</noscript>
+</body></html>

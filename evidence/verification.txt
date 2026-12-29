@@ -1,0 +1,94 @@
++zsh:9> sw_vers -productVersion
+27.3.1
++zsh:10> uname -m
+arm64
++zsh:11> node --version
+v24.13.1
++zsh:12> npm --version
+11.8.0
++zsh:13> npm ci --no-audit --no-fund
+
+added 6 packages in 869ms
++zsh:14> npm run verify
+
+> skyraft-outpost@1.0.0 verify
+> npm run audit:sources && npm run portable && npm test && npm run test:engine && npm run test:replacement && npm run test:handout && npm run test:browser -- --capture
+
+
+> skyraft-outpost@1.0.0 audit:sources
+> node tools/sources.mjs
+
+PASS lock | 5 named npm packages + 26 platform variants, registry, versions, digests, license IDs
+PASS license texts | Phaser, eventemitter3, esbuild, Playwright + core, Earcut, Simplify
+PASS browser sources | local code and generated art, no remote URL or storage API matches
+
+> skyraft-outpost@1.0.0 portable
+> node tools/portable.mjs
+
+Wrote dist/skyraft-starter.html • 1104155 bytes
+Wrote dist/skyraft-reference.html • 1208304 bytes
+
+> skyraft-outpost@1.0.0 test
+> node grader/check.mjs
+
+Skyraft contract v1 • seed 6158 • sim.mjs
+PASS R1 | [[9,7,10],[6,8,12],[2,12,12],[2,12,12]]
+PASS R2 | side only, no holes, bridges and standing tiles protected
+PASS R3 | wood #1 hooked at 7, paid once at 13; fibre +2, water +10 capped at 36
+PASS R4 | warning 440; front 600; immediate lift 6 -> 10 -> 12; unload to 8/8
+PASS R5 | pause freezes, reset restores full seed, single and bulk time agree
+PASS survival | dry at 720, fall at 760, rescue on tick 759 accepted
+PASS rain | rain • 1961 snapshots • 3 fronts • 4 catches • 6 repairs • stock 0/2/11 • home
+PASS barrels | barrels • 1961 snapshots • 3 fronts • 6 catches • 3 repairs • stock 9/1/19 • home
+8 passed, 0 failed
+
+> skyraft-outpost@1.0.0 test:engine
+> node --test checks/*.test.mjs
+
+✔ drift wraps with new IDs and uses the seed, independent of input (2.259875ms)
+✔ two early barrels cap at 36 before the first drink boundary (0.145875ms)
+✔ failed builds and read-only previews never spend stock (0.815625ms)
+✔ stepwise connectivity and automatic repair priority (0.320625ms)
+✔ exposure uses depth then centreline then reading order (0.293583ms)
+✔ shedding a heavy collector buys stability with one main patch (0.223292ms)
+✔ random legal and illegal commands preserve conservation and a connected raft (211.321375ms)
+✔ unloading alone can arrest descent without repairing the main envelope (0.135167ms)
+✔ adding rain on a drink boundary can revive zero before the final verdict (0.087958ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.458583
+
+> skyraft-outpost@1.0.0 test:replacement
+> node checks/replacement.mjs
+
+PASS external target | unchanged copy passes all eight cases
+PASS detected R1 | reject exactly full load
+PASS detected R2 | allow isolated decks
+PASS detected R3 | credit cargo twice
+PASS detected R4 | leave main balloon torn after charging
+PASS detected R5 | carry old clock into retry
+
+> skyraft-outpost@1.0.0 test:handout
+> node checks/handout.mjs
+
+Handout ready • 28 files • exercise, starter, shared assets, local tools and notices
+PASS isolated exercise | clean offline install, no answer or evaluator, refuses overwrite
+PASS standalone | lab HTTP + file, reference file, salvage 9 -> 12, observer off
+
+> skyraft-outpost@1.0.0 test:browser
+> node checks/browser.mjs --capture
+
+Browser | Chromium 161.0.8219.4 | Phaser 3.90.0 | loopback only
+PASS starter | canvas, marker, drag echo, freeze
+PASS layouts | 320x568 390x844 768x1024 568x320 667x375 720x480 768x480 844x390 1024x768 1280x720 1440x900 | locale and pause/manual
+PASS keyboard | edge refusal, Q + Space, arrows + Enter, walk, dismantle, P, resize
+PASS desktop rain | exact R1, drag, four builds, three storms, six repairs, home 1960, water 11, retry
+PASS mobile touch | walk, five barrels, fibre, three repairs, home 1960, water 19, retry
+PASS dry | lost at 720, retry clean
+PASS fall | lost at 760, retry clean
+PASS no uncaught errors or external requests
